@@ -1,6 +1,5 @@
 {
   "appId": "com.lingora.learning",
   "appName": "LINGORA",
-  "webDir": ".",
-  "bundledWebRuntime": false
+  "webDir": "www"
 }
