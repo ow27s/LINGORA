@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b63">
+<title>LINGORA | Learn Beyond Limits</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fc;color:#17233c;font-family:Arial,sans-serif}
+header{background:#102b63;color:white;padding:24px 18px;text-align:center}
+header h1{letter-spacing:4px;color:#e2c47d;margin:5px}
+header p{font-size:12px;letter-spacing:2px}
+nav{display:flex;gap:8px;padding:12px;overflow:auto;background:white}
+nav button{border:0;background:#edf1fa;padding:12px;border-radius:9px;white-space:nowrap;color:#17366d;font-weight:bold}
+main{padding:18px;max-width:850px;margin:auto}
+.welcome{background:linear-gradient(135deg,#102b63,#3267c7);color:white;padding:25px;border-radius:18px}
+.welcome h2{font-size:26px}
+.card{background:white;padding:20px;border-radius:15px;margin:15px 0;border:1px solid #e4e9f2}
+h2,h3{color:#17366d}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;margin:7px 0;font-size:15px}
+.action{background:#c9a75b;color:#14264b;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
+.word{padding:12px;border-bottom:1px solid #eee}
+.word b{color:#17366d}
+.hidden{display:none}
+footer{text-align:center;background:#102b63;color:#e2c47d;padding:25px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>♛ LINGORA</h1>
+<p>LEARN BEYOND LIMITS</p>
+</header>
+
+<nav>
+<button onclick="show('home')">الرئيسية</button>
+<button onclick="show('lessons')">الدروس</button>
+<button onclick="show('dictionary')">قاموسي</button>
+<button onclick="show('tests')">الاختبارات</button>
+</nav>
+
+<main>
+<section id="home">
+<div class="welcome">
+<p>YOUR ENGLISH JOURNEY</p>
+<h2>مرحبًا بك في LINGORA</h2>
+<p>تعلّم لغة جديدة، وافتح لنفسك آفاقًا جديدة.</p>
+<button class="action" onclick="show('lessons')">ابدأ التعلم</button>
+</div>
+<div class="card">
+<h3>رحلتك التعليمية</h3>
+<p>ابدأ من A1 وتقدم حتى C2.</p>
+</div>
+<div class="card">
+<h3>مميزات الأكاديمية</h3>
+<p>📚 دروس وقواعد</p>
+<p>📖 قاموس شخصي</p>
+<p>🎯 اختبارات وتحديات</p>
+<p>🎧 قراءة واستماع</p>
+</div>
+</section>
+
+<section id="lessons" class="hidden">
+<div class="card">
+<h2>مسار التعلم</h2>
+<div id="levels"></div>
+</div>
+</section>
+
+<section id="dictionary" class="hidden">
+<div class="card">
+<h2>قاموسي الخاص</h2>
+<input id="word" placeholder="English word">
+<input id="meaning" placeholder="المعنى بالعربية">
+<input id="example" placeholder="Example sentence">
+<button class="action" onclick="addWord()">إضافة الكلمة</button>
+<div id="words"></div>
+</div>
+</section>
+
+<section id="tests" class="hidden">
+<div class="card">
+<h2>اختبر معلوماتك</h2>
+<p>What is the past of GO?</p>
+<button class="action" onclick="answer('wrong')">Goed</button>
+<button class="action" onclick="answer('right')">Went</button>
+<p id="result"></p>
+</div>
+</section>
+</main>
+
+<footer>
+♛ LINGORA ROYAL EDITION
+<p>Learn Beyond Limits · 2026</p>
+</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+const levels=['A1 - Beginner','A2 - Elementary','B1 - Intermediate','B2 - Upper Intermediate','C1 - Advanced','C2 - Proficiency'];
+document.getElementById('levels').innerHTML=levels.map(x=>`<div class="word">${x}</div>`).join('');
+let words=JSON.parse(localStorage.getItem('lingora_words')||'[]');
+function renderWords(){
+document.getElementById('words').innerHTML=words.map(w=>`<div class="word"><b>${w.word}</b><br>${w.meaning}<br><small>${w.example}</small></div>`).join('');
+}
+function addWord(){
+let w=document.getElementById('word').value.trim();
+let m=document.getElementById('meaning').value.trim();
+let e=document.getElementById('example').value.trim();
+if(!w||!m){alert('اكتب الكلمة ومعناها');return;}
+words.push({word:w,meaning:m,example:e});
+localStorage.setItem('lingora_words',JSON.stringify(words));
+renderWords();
+document.getElementById('word').value='';
+document.getElementById('meaning').value='';
+document.getElementById('example').value='';
+}
+function answer(x){
+document.getElementById('result').textContent=x==='right'?'Excellent! Correct answer.':'Try again!';
+}
+renderWords();
+</script>
+</body>
+</html>
