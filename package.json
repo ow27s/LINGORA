@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "mkdir -p www && cp index.html styles.css app.js manifest.webmanifest sw.js www/ && cp -r icon-192.png icon-512.png www/"
+    "build": "mkdir -p www && cp index.html styles.css app.js manifest.webmanifest sw.js www/ && cp icon-192.png icon-512.png www/"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
