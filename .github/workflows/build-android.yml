@@ -1,3 +1,4 @@
+
 name: Build LINGORA APK
 
 on:
@@ -6,29 +7,30 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Get project
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
 
-            - name: Prepare web files
-        run: npm run build
-
-      - name: Build Android project
+      - name: Build web application
         run: |
-          npx cap add android
-          npx cap sync android
+          npm run build
+          test -f www/index.html
+          echo "Web files created successfully"
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -36,14 +38,25 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Build APK
+      - name: Add Android platform
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Build Android APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew --no-daemon assembleDebug
 
-      - name: Save APK
+      - name: Upload LINGORA APK
         uses: actions/upload-artifact@v4
         with:
           name: LINGORA-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
