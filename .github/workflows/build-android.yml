@@ -22,8 +22,8 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-            - name: Prepare web files
-        run: npm run build
+            
+        
 
       - name: Build Android project
         run: |
